@@ -25,7 +25,7 @@ export default async function Leads() {
     <>
       <PageHeader
         title="Enquiries"
-        sub="From your public listing page. Share it on Google Maps, Instagram and NoBroker."
+        sub="Tenant requests from your public listing page. Review each request, reserve a bed, then send a secure check-in link."
         actions={props.map((p) => (
           <a key={p.id} href={`/p/${p.slug}`} target="_blank" className={buttonClass("secondary")}>
             <ExternalLink className="size-4" /> {props.length > 1 ? p.name : "Listing page"}
@@ -64,8 +64,8 @@ export default async function Leads() {
                 {(l.status === "contacted" || l.status === "new") && <ActionButton action={setLeadStatus.bind(null, l.id, "visited")}>Visited</ActionButton>}
                 {l.status !== "converted" && l.status !== "lost" && (
                   <>
-                    <LinkButton href="/app/tenants/new" size="sm">
-                      Book bed
+                    <LinkButton href={`/app/tenants/new?phone=${encodeURIComponent(l.phone)}`} size="sm">
+                      Review & book bed
                     </LinkButton>
                     <ActionButton action={setLeadStatus.bind(null, l.id, "lost")} variant="ghost">
                       Lost

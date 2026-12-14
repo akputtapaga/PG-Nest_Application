@@ -11,6 +11,7 @@ import type { ActionResult } from "@/components/client";
 import { clearLimit, hit, isBlocked } from "@/lib/ratelimit";
 import { headers } from "next/headers";
 import { createHash, timingSafeEqual } from "node:crypto";
+import { friendlyDbError } from "@/lib/db-errors";
 
 // Brute-force guard: 8 wrong tries locks that login for 15 minutes (stored in the database).
 const MAX_FAILS = 8;
@@ -60,10 +61,46 @@ const setupSchema = z.object({
   business: z.string().trim().min(2, "Enter the PG's business name"),
   name: z.string().trim().min(2, "Enter your name"),
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
-  phone: z.string().trim().min(10, "Enter a 10-digit mobile number"),
+  phone: z.string().trim().transform(normPhone).refine((phone) => phone.length === 10, "Enter a 10-digit mobile number"),
   password: z.string().min(8, "Password needs at least 8 characters"),
   setupCode: z.string().trim().optional(),
 });
+
+const ownerSignupSchema = setupSchema.omit({ setupCode: true });
+
+/** Public owner signup creates an isolated PG organization on a shared deployment. */
+export async function ownerSignup(_: ActionResult, fd: FormData): Promise<ActionResult> {
+  const parsed = ownerSignupSchema.safeParse(Object.fromEntries(fd));
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]!.message };
+  const db = await getDb();
+  const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(schema.users);
+  if (n === 0) return { ok: false, error: "Complete the protected first-run setup before creating another owner account." };
+  const signupKey = `signup:owner:${await clientIp()}`;
+  if ((await hit(signupKey, 60 * 60 * 1000)) > 5) {
+    return { ok: false, error: "Too many signup attempts. Try again in an hour." };
+  }
+  const d = parsed.data;
+  const passwordHash = await bcrypt.hash(d.password, 10);
+  try {
+    const account = await db.transaction(async (tx) => {
+      const [org] = await tx
+        .insert(schema.orgs)
+        .values({ name: d.business, phone: normPhone(d.phone), email: d.email, upiName: d.business })
+        .returning();
+      const [user] = await tx
+        .insert(schema.users)
+        .values({ orgId: org!.id, name: d.name, email: d.email, phone: normPhone(d.phone), passwordHash, role: "owner" })
+        .returning();
+      return { org: org!, user: user! };
+    });
+    await startOwnerSession({ uid: account.user.id, orgId: account.org.id, role: "owner" });
+    redirect("/app/settings/properties?welcome=1");
+  } catch (e) {
+    const known = friendlyDbError(e);
+    if (known) return { ok: false, error: known };
+    throw e;
+  }
+}
 
 /** First-run setup: creates the business and the owner account. Disabled once an owner exists. */
 export async function firstRunSetup(_: ActionResult, fd: FormData): Promise<ActionResult> {

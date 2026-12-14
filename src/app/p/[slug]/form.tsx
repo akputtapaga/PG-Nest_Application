@@ -10,7 +10,7 @@ export function LeadForm({ action }: { action: (p: ActionResult, f: FormData) =>
   if (sent)
     return (
       <div className="pop mt-5 flex items-center gap-3 rounded-[14px] bg-paid-soft p-4 text-[14.5px] text-paid">
-        <CheckCircle2 className="size-5" /> Thanks! We&apos;ll call you shortly.
+        <CheckCircle2 className="size-5" /> Your request has been sent. If approved, the PG will contact you with a secure check-in link.
       </div>
     );
   return (
@@ -29,7 +29,7 @@ export function LeadForm({ action }: { action: (p: ActionResult, f: FormData) =>
       <Input label="Anything else?" name="message" placeholder="Veg food, near office…" />
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <Submit size="lg" className="w-full">
-        Request a call back
+        Send stay request
       </Submit>
     </ActionForm>
   );

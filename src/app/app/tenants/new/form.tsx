@@ -84,18 +84,18 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export function InviteBox({ action, beds, defaultBed, today, pg }: { action: Act; beds: Bed[]; defaultBed?: string; today: string; pg: string }) {
+export function InviteBox({ action, beds, defaultBed, defaultPhone, today, pg }: { action: Act; beds: Bed[]; defaultBed?: string; defaultPhone?: string; today: string; pg: string }) {
   const [res, setRes] = useState<{ link: string; wa: string } | null>(null);
-  const [phone, setPhone] = useState("");
+  const [phone, setPhone] = useState(defaultPhone ?? "");
   const first = beds.find((b) => b.id === defaultBed) ?? beds[0]!;
   return (
     <Card className="p-5 md:p-6">
       <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent">
         <QrCode className="size-5" />
       </span>
-      <h2 className="font-display mt-3 text-[24px]">Online check-in</h2>
+      <h2 className="font-display mt-3 text-[24px]">Secure tenant check-in</h2>
       <p className="mt-1 text-[14px] text-graphite">
-        Send a link. The tenant fills their details, uploads Aadhaar and a selfie, signs the rental agreement and sets their app PIN. You just approve.
+        After approving a request, send this one-time link. The tenant completes their details, KYC, rental agreement and app PIN before checking in.
       </p>
       {res ? (
         <div className="mt-4 space-y-3">

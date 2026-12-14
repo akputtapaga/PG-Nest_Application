@@ -40,12 +40,14 @@ To start empty instead of with the demo, skip `npm run setup` and open the app: 
 
 | Feature | Where |
 |---|---|
+| Owner signup: create a separate PG workspace on a shared deployment | `/signup` |
+| Tenant stay requests from public listings; owner reviews and sends secure check-in links | `/p/[slug]`, `/app/leads`, `/join/[token]` |
 | Dashboard: rent collected this month, occupancy, what needs attention, 6-month chart | `/app` |
 | Live bed map, colour-coded paid / due / overdue / vacant / leaving; tap a bed to collect rent or fill it | `/app/beds` |
 | Monthly bills created automatically, prorated for mid-month joiners, with electricity, food and late fees | `/app/rent` |
 | UPI pay page per bill (QR + one-tap UPI apps), tenant reports UTR, owner confirms | `/pay/[token]` |
 | WhatsApp reminders, receipts and links: one tap opens WhatsApp with the message typed in (free) | everywhere |
-| Online check-in: details, Aadhaar + selfie, e-signed rental agreement, app PIN | `/join/[token]` |
+| Secure tenant check-in: details, Aadhaar + selfie, e-signed rental agreement, app PIN | `/join/[token]` |
 | Tenant app: dues, pay, receipts, complaints with photo, skip meals, give notice | `/t` |
 | Notice period, move-out with deposit settlement and refund | tenant profile |
 | Electricity: meter readings per room, split by days stayed, added to next bill | `/app/electricity` |

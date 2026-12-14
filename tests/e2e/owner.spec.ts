@@ -171,16 +171,21 @@ test.describe("Owner app", () => {
     expect(body).toContain("Rohan Sharma");
   });
 
-  test("enquiry from the public listing reaches the owner", async ({ page, browser }) => {
+  test("a tenant request reaches the owner and can be sent a secure check-in link", async ({ page, browser }) => {
     const visitor = await browser.newPage();
     await visitor.goto("/p/sai-comfort-koramangala");
     await expect(visitor.getByRole("heading", { name: "Sai Comfort Boys PG" })).toBeVisible();
     await visitor.getByLabel("Your name").fill("Vivek Shetty");
     await visitor.getByLabel("Mobile number").fill("9988776655");
-    await visitor.getByRole("button", { name: "Request a call back" }).click();
-    await expect(visitor.getByText(/We.ll call you shortly/)).toBeVisible();
+    await visitor.getByRole("button", { name: "Send stay request" }).click();
+    await expect(visitor.getByText(/Your request has been sent/)).toBeVisible();
     await page.goto("/app/leads");
     await expect(page.getByText("Vivek Shetty")).toBeVisible();
+    await page.getByRole("link", { name: "Review & book bed" }).first().click();
+    await expect(page).toHaveURL(/\/app\/tenants\/new\?phone=9988776655/);
+    await expect(page.getByLabel("Tenant's WhatsApp number")).toHaveValue("9988776655");
+    await page.getByRole("button", { name: "Create check-in link" }).click();
+    await expect(page.getByTestId("invite-link")).toContainText("/join/");
   });
 
   test("bills and receipts open as public pages", async ({ page }) => {

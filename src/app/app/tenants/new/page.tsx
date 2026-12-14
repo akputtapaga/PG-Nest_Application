@@ -7,7 +7,7 @@ import { NewTenantForm, InviteBox } from "./form";
 
 export const metadata = { title: "Add tenant" };
 
-export default async function NewTenant({ searchParams }: { searchParams: Promise<{ bed?: string }> }) {
+export default async function NewTenant({ searchParams }: { searchParams: Promise<{ bed?: string; phone?: string }> }) {
   const { org, db } = await requireOwner();
   const beds = await getVacantBeds(db, org.id);
   const sp = await searchParams;
@@ -26,7 +26,7 @@ export default async function NewTenant({ searchParams }: { searchParams: Promis
           <NewTenantForm action={addTenant} beds={beds} defaultBed={sp.bed} today={todayIST()} />
         </Card>
         <div>
-          <InviteBox action={createInvite} beds={beds} defaultBed={sp.bed} today={todayIST()} pg={org.name} />
+          <InviteBox action={createInvite} beds={beds} defaultBed={sp.bed} defaultPhone={sp.phone} today={todayIST()} pg={org.name} />
         </div>
       </div>
     </>

@@ -110,8 +110,10 @@ export default async function Listing({ params }: { params: Promise<{ slug: stri
           </div>
           <aside className="lg:sticky lg:top-6 lg:self-start">
             <Card className="p-5 md:p-6">
-              <h2 className="font-display text-[26px] leading-tight">Book a visit</h2>
-              <p className="mt-1 text-[14px] text-graphite">Leave your number and we&apos;ll call you today.</p>
+              <h2 className="font-display text-[26px] leading-tight">Request to stay</h2>
+              <p className="mt-1 text-[14px] text-graphite">
+                Ask to join this PG. If approved, the owner will send a secure check-in link to complete your agreement and tenant account.
+              </p>
               <LeadForm action={submitLead.bind(null, slug)} />
               {org!.phone && (
                 <a

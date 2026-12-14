@@ -22,7 +22,10 @@ export default function TenantLogin() {
               Sign in
             </Submit>
           </ActionForm>
-          <p className="mt-6 text-[13.5px] text-graphite">Forgot your PIN? Ask your PG owner to reset it.</p>
+          <p className="mt-6 text-[13.5px] text-graphite">
+            New here? Send a request from your PG&apos;s listing page. If approved, the owner will send a secure check-in link to create your tenant account.
+          </p>
+          <p className="mt-3 text-[13.5px] text-graphite">Forgot your PIN? Ask your PG owner to reset it.</p>
         </div>
         <p className="flex flex-wrap gap-x-4 text-[13px] text-faint">
           <Link href="/login">PG owner? Sign in here</Link>

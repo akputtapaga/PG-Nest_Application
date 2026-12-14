@@ -36,7 +36,7 @@ export function AuthShell({ children, title, sub }: { children: React.ReactNode;
           <p className="mt-2 text-[15px] text-graphite">{sub}</p>
           <div className="mt-8">{children}</div>
         </div>
-        <p className="text-[12px] text-faint">Your data stays in your own database.</p>
+        <p className="text-[12px] text-faint">Your PG&apos;s data stays separate from other accounts.</p>
       </section>
       <aside className="relative hidden overflow-hidden bg-[#e9e4dc] md:block dark:bg-[#1b1b23]">
         <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_70%_20%,#f6efe4_0,transparent_60%)] dark:bg-none" />

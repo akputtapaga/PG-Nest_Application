@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 const appName = process.env.NEXT_PUBLIC_APP_NAME || "PG Manager";
@@ -30,7 +31,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
         {accent && <style>{`:root,.dark{--accent:${accent};--accent-soft:color-mix(in oklab,${accent} 14%,var(--paper))}`}</style>}
       </head>
       <body className="min-h-dvh">{children}</body>

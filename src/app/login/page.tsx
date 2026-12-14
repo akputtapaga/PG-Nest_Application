@@ -33,6 +33,12 @@ export default async function Login() {
             Tenant login
           </Link>
         </p>
+        <p className="mt-3 text-[14px] text-graphite">
+          New PG owner?{" "}
+          <Link href="/signup" className="font-medium text-ink underline underline-offset-4">
+            Create an account
+          </Link>
+        </p>
       </AuthShell>
     </ToastProvider>
   );

@@ -1,6 +1,6 @@
 # Start here
 
-You bought a complete PG management app. Here's how you turn it into income: **you become the software provider for PG owners in your city.** Each owner gets their own private app (their own web address, their own data), and pays you a one-time setup fee plus a monthly fee. They never see code.
+You bought a complete PG management app. Here's how you turn it into income: **you become the software provider for PG owners in your city.** Each owner gets a private account and workspace with separate data. You can give each owner a separate deployment and web address, or let multiple owners sign up on one shared deployment. They never see code.
 
 ```
  You (with this zip)                                   PG owners

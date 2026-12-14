@@ -235,7 +235,7 @@ export async function submitLead(slug: string, _: ActionResult, fd: FormData): P
       moveIn: d.moveIn || null,
       message: d.message || null,
     });
-    return { ok: true, message: "Thanks! The PG will call you shortly." };
+    return { ok: true, message: "Your stay request has been sent to the PG." };
   } catch (e) {
     return err(e);
   }

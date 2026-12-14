@@ -7,6 +7,8 @@ test.describe.serial("First-run setup for a new client", () => {
   test("an empty app sends the visitor to setup", async ({ page }) => {
     await page.goto(`${B}/login`);
     await expect(page).toHaveURL(/\/setup/);
+    await page.goto(`${B}/signup`);
+    await expect(page).toHaveURL(/\/setup/);
   });
 
   test("a wrong setup code is refused, the right one creates the owner", async ({ page }) => {
@@ -42,6 +44,20 @@ test.describe.serial("First-run setup for a new client", () => {
     await expect(page.getByRole("status").filter({ hasText: "Shanti Boys PG created with 6 rooms" }).first()).toBeVisible();
     await page.goto(`${B}/app/beds`);
     await expect(page.locator('[data-state="vacant"]')).toHaveCount(12);
+  });
+
+  test("a second owner can sign up with an isolated PG account", async ({ page }) => {
+    await page.goto(`${B}/login`);
+    await page.getByRole("link", { name: "Create an account" }).click();
+    await expect(page).toHaveURL(/\/signup$/);
+    await page.getByLabel("PG / business name").fill("Nandi Girls PG");
+    await page.getByLabel("Your name").fill("Ananya Rao");
+    await page.getByLabel("Mobile").fill("9876501234");
+    await page.getByLabel("Email").fill("ananya@nandi.example");
+    await page.getByLabel("Password").fill("nandi-secure-2027");
+    await page.getByRole("button", { name: "Create owner account" }).click();
+    await expect(page).toHaveURL(/\/app\/settings\/properties\?welcome=1/);
+    await expect(page.getByText(/Welcome! Start by adding your PG building/)).toBeVisible();
   });
 
   test("setup is closed once the owner exists", async ({ page }) => {
